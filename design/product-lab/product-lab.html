@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Lab</title>
+    <meta name="description"
+        content="Product concepts and functional prototypes: from business requirement to working demo.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --surface: #ffffff;
+            --ink: #15202b;
+            --muted: #566475;
+            --line: #d9dfe7;
+            --accent: #2446c9;
+            --accent-ink: #ffffff;
+            --soft: #e8edfb;
+            --ok: #1f7a5a;
+            --warn: #9a5b0a;
+            --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+            --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+            --r: 10px;
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0f161d;
+            --surface: #17212b;
+            --ink: #e8edf3;
+            --muted: #9aa8b8;
+            --line: #2a3744;
+            --accent: #7c9bff;
+            --accent-ink: #0f161d;
+            --soft: #1d2a4a;
+            --ok: #5fd0a5;
+            --warn: #e3a95a;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 72px
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 16px/1.6 var(--body)
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--head);
+            line-height: 1.15;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: -.01em
+        }
+
+        p {
+            margin: 0 0 1em;
+            max-width: 68ch
+        }
+
+        a {
+            color: var(--accent)
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 4px
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        section {
+            padding: 72px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        section h2 {
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            margin-bottom: 12px
+        }
+
+        .lede {
+            color: var(--muted);
+            margin-bottom: 32px
+        }
+
+        .sr {
+            position: absolute;
+            left: -9999px
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+            cursor: pointer
+        }
+
+        /* nav */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: color-mix(in srgb, var(--bg) 92%, transparent);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            height: 60px
+        }
+
+        .brand {
+            font: 700 1.05rem var(--head);
+            color: var(--ink);
+            text-decoration: none;
+            margin-right: auto
+        }
+
+        nav {
+            display: flex;
+            gap: 4px
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: .95rem
+        }
+
+        nav a:hover,
+        nav a[aria-current="true"] {
+            color: var(--ink);
+            background: var(--soft)
+        }
+
+        .icon-btn {
+            background: none;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: .9rem
+        }
+
+        .icon-btn:hover {
+            background: var(--soft)
+        }
+
+        #menuBtn {
+            display: none
+        }
+
+        @media(max-width:720px) {
+            #menuBtn {
+                display: block
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--bg);
+                border-bottom: 1px solid var(--line);
+                padding: 8px 24px 16px
+            }
+
+            nav.open {
+                display: flex
+            }
+        }
+
+        /* hero */
+        .hero {
+            padding: 88px 0 72px;
+            border-top: 0
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 5.2vw, 3.6rem);
+            max-width: 20ch;
+            margin-bottom: 20px
+        }
+
+        .hero p.sub {
+            font-size: 1.15rem;
+            color: var(--muted);
+            max-width: 60ch
+        }
+
+        .hero .role {
+            font-weight: 600;
+            margin-bottom: 28px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+            background: var(--accent);
+            color: var(--accent-ink);
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--accent)
+        }
+
+        .btn[aria-disabled="true"] {
+            opacity: .5;
+            pointer-events: none;
+            background: transparent;
+            color: var(--muted);
+            border-color: var(--line)
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        /* process stepper */
+        .flow {
+            display: grid;
+            grid-template-columns: minmax(220px, 300px) 1fr;
+            gap: 0;
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            background: var(--surface);
+            overflow: hidden
+        }
+
+        .steps {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            border-right: 1px solid var(--line)
+        }
+
+        .steps button {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            width: 100%;
+            text-align: left;
+            border: 0;
+            background: none;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--line);
+            color: var(--muted)
+        }
+
+        .steps li:last-child button {
+            border-bottom: 0
+        }
+
+        .steps button .n {
+            font: 600 .85rem var(--head);
+            min-width: 1.4em
+        }
+
+        .steps button[aria-selected="true"] {
+            background: var(--soft);
+            color: var(--ink);
+            font-weight: 600;
+            box-shadow: inset 3px 0 0 var(--accent)
+        }
+
+        .detail {
+            padding: 28px 32px
+        }
+
+        .detail h3 {
+            font-size: 1.35rem;
+            margin-bottom: 10px
+        }
+
+        .detail .out {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--line);
+            color: var(--muted);
+            font-size: .95rem
+        }
+
+        .detail .out b {
+            color: var(--ink)
+        }
+
+        .detail-nav {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px
+        }
+
+        @media(max-width:720px) {
+            .flow {
+                grid-template-columns: 1fr
+            }
+
+            .steps {
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+                display: grid;
+                grid-template-columns: repeat(7, 1fr)
+            }
+
+            .steps button {
+                padding: 12px 0;
+                justify-content: center;
+                border-bottom: 0
+            }
+
+            .steps button .t {
+                display: none
+            }
+
+            .steps button[aria-selected="true"] {
+                box-shadow: inset 0 -3px 0 var(--accent)
+            }
+
+            .detail {
+                padding: 22px
+            }
+        }
+
+        /* facts */
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 8px
+        }
+
+        .facts div {
+            border-left: 3px solid var(--line);
+            padding-left: 16px
+        }
+
+        .facts dt {
+            font-weight: 600
+        }
+
+        .facts dd {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: .95rem
+        }
+
+        /* work */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px
+        }
+
+        .chip {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: .92rem
+        }
+
+        .chip[aria-pressed="true"] {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--accent-ink)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            background: var(--surface);
+            overflow: hidden;
+            transition: border-color .15s
+        }
+
+        .card:hover {
+            border-color: var(--accent)
+        }
+
+        .card[disabled] {
+            cursor: default
+        }
+
+        .card[disabled]:hover {
+            border-color: var(--line)
+        }
+
+        .shot {
+            aspect-ratio: 16/10;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+            background: var(--soft)
+        }
+
+        .ph {
+            aspect-ratio: 16/10;
+            display: grid;
+            place-items: center;
+            background: repeating-linear-gradient(45deg, var(--soft), var(--soft) 12px, transparent 12px, transparent 24px);
+            color: var(--muted);
+            font-size: .9rem;
+            text-align: center;
+            padding: 12px
+        }
+
+        .card .body {
+            padding: 18px 20px 20px
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin: 8px 0
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: .95rem;
+            margin: 0
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: .82rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: var(--soft)
+        }
+
+        .tag.independent {
+            color: var(--accent)
+        }
+
+        .tag.approved {
+            color: var(--ok)
+        }
+
+        .tag.private {
+            color: var(--warn)
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: .88rem;
+            margin-left: 8px
+        }
+
+        .empty {
+            padding: 32px;
+            border: 1px dashed var(--line);
+            border-radius: var(--r);
+            color: var(--muted)
+        }
+
+        /* transparency */
+        .cats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px
+        }
+
+        .cats article {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            background: var(--surface)
+        }
+
+        .cats h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px
+        }
+
+        .cats p {
+            color: var(--muted);
+            font-size: .95rem;
+            margin: 0
+        }
+
+        /* modal */
+        dialog {
+            width: min(860px, 94vw);
+            max-height: 92vh;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--bg);
+            color: var(--ink)
+        }
+
+        dialog::backdrop {
+            background: rgba(10, 16, 24, .6)
+        }
+
+        dialog[open] {
+            animation: pop .18s ease-out
+        }
+
+        @keyframes pop {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .m-head {
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 22px 28px 14px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+            z-index: 1
+        }
+
+        .m-head h2 {
+            font-size: 1.5rem;
+            margin: 6px 0 0
+        }
+
+        .m-body {
+            padding: 24px 28px 32px
+        }
+
+        .m-body h3 {
+            font-size: 1rem;
+            margin: 26px 0 8px;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .m-body ul {
+            margin: 0;
+            padding-left: 20px
+        }
+
+        .m-body li {
+            margin-bottom: 4px
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0;
+            list-style: none
+        }
+
+        .pills li {
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 2px 10px;
+            font-size: .9rem;
+            margin: 0
+        }
+
+        .note {
+            padding: 14px 16px;
+            border-left: 3px solid var(--warn);
+            background: var(--surface);
+            font-size: .92rem;
+            color: var(--muted);
+            margin: 0 0 20px
+        }
+
+        .m-body video {
+            width: 100%;
+            border-radius: var(--r);
+            margin-top: 12px
+        }
+
+        @media(max-width:600px) {
+
+            .m-head,
+            .m-body {
+                padding-left: 18px;
+                padding-right: 18px
+            }
+        }
+
+        footer {
+            padding: 56px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        footer .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            margin-top: 16px
+        }
+
+        .small {
+            color: var(--muted);
+            font-size: .88rem;
+            margin-top: 32px
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap bar">
+            <a class="brand" href="#top" id="brand">Product Lab</a>
+            <nav id="nav" aria-label="Sections">
+                <a href="#process">Process</a>
+                <a href="#work">Selected work</a>
+                <a href="#transparency">Transparency</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="icon-btn" id="themeBtn" aria-label="Switch to dark theme">Dark</button>
+            <button class="icon-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="wrap">
+                <p class="role" id="role"></p>
+                <h1>I don’t just build interfaces.</h1>
+                <p class="sub">I understand business requirements, think through product experiences, and turn ideas
+                    into
+                    functional prototypes.</p>
+                <p class="sub" id="bio"></p>
+                <div class="actions">
+                    <a class="btn" href="#work">Explore selected work</a>
+                    <a class="btn ghost" href="#process">See how I work</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="process">
+            <div class="wrap">
+                <h2>From requirement to working demo</h2>
+                <p class="lede">This is the workflow I follow on presales prototypes. Select a step to see what I do in
+                    it.</p>
+                <div class="flow">
+                    <ol class="steps" id="steps" role="tablist" aria-label="Workflow steps"></ol>
+                    <div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="practice">
+            <div class="wrap">
+                <h2>The practice behind the work</h2>
+                <p class="lede">I work in presales at Ontik Technology, where I turn a prospective client’s requirements
+                    into a
+                    demo the client can click through.</p>
+                <dl class="facts">
+                    <div>
+                        <dt>About 20–30 prototypes</dt>
+                        <dd>Cumulative experience, built from scratch for individual leads across different industries.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>AI-assisted implementation</dt>
+                        <dd>Technology varies with each requirement. The product thinking comes first.</dd>
+                    </div>
+                    <div>
+                        <dt>Shared delivery</dt>
+                        <dd>Sometimes the sales team presents the demo, sometimes I present it to the prospective client
+                            myself.
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Mostly temporary</dt>
+                        <dd>If a lead doesn’t convert, the demo is unpublished and its code is archived.</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+
+
+        <section id="work">
+            <div class="wrap">
+                <h2>Selected work</h2>
+                <p class="lede">A small, curated set. Each project shows the business problem, the proposed experience,
+                    and what
+                    I personally contributed.</p>
+                <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+
+                <div class="grid" id="grid"></div>
+            </div>
+        </section>
+
+
+
+        <section id="transparency">
+            <div class="wrap">
+                <h2>What is shown here, and what isn’t</h2>
+                <p class="lede">Most of my original demos were built for prospective clients and are confidential. Every
+                    project
+                    on this page carries one of three labels.</p>
+                <div class="cats">
+                    <article>
+                        <h3>Publicly approved work</h3>
+                        <p>Original projects and materials that have been explicitly approved for public disclosure.</p>
+                    </article>
+                    <article>
+                        <h3>Independent recreations</h3>
+                        <p>New concepts with fictional brands, products and content that demonstrate similar skills.
+                            They were not
+                            delivered to any real client.</p>
+                    </article>
+                    <article>
+                        <h3>Private professional experience</h3>
+                        <p>Original client-related work that stays confidential. I can discuss the approach in an
+                            interview, but not
+                            show it.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="wrap">
+            <h2 style="font-size:1.6rem">Open to product roles</h2>
+            <p class="lede" style="margin:8px 0 0">Product Analyst, Associate Product Manager, Product Manager, Project
+                Manager, and Business Analyst roles where product understanding matters.</p>
+            <div class="row" id="links"></div>
+            <p class="small">This is a personal career portfolio, not a service offering. Fictional brands and concepts
+                are
+                independent work and are not affiliated with or endorsed by Ontik Technology or any of its clients.</p>
+        </div>
+    </footer>
+
+    <dialog id="modal" aria-labelledby="mTitle">
+        <div class="m-head">
+            <div><span id="mTag"></span>
+                <h2 id="mTitle"></h2>
+            </div>
+            <button class="icon-btn" id="mClose" aria-label="Close project details">Close</button>
+        </div>
+        <div class="m-body" id="mBody"></div>
+    </dialog>
+
+    <script>
+
+        const CONFIG = {
+            name: "Tashin Parvez",                       // replace
+            role: "Product Analyst at Ontik Technology",
+            bio: "CS graduate turning user problems into shipped product solutions, through research, structure, and engineering depth.",
+            links: [                                  // delete or edit any item
+                { label: "Email", href: "mailto:tashinparvez2002@gmail.com" },
+                { label: "LinkedIn", href: "https://www.linkedin.com/in/tashinparvez" }
+            ]
+        };
+
+        const STEPS = [
+            { t: "Receive the requirement", d: "A lead comes in from the sales team with an initial idea or a set of business requirements.", o: "Raw input from the lead." },
+            { t: "Analyze the problem", d: "I work out what the prospective client actually wants, and what business problem sits underneath the request.", o: "A clear problem statement." },
+            { t: "Define features", d: "I decide which features and functions the solution needs, and which ones the demo can leave out.", o: "A focused feature list." },
+            { t: "Map user journeys", d: "I describe how each type of user moves through the product to reach their goal.", o: "User flows and workflows." },
+            { t: "Conceptualize the interface", d: "I shape the screens and interactions that carry those journeys.", o: "A product concept." },
+            { t: "Build the prototype", d: "I use AI-assisted development tools to generate and implement the UI and working functionality, then refine the result.", o: "A functional prototype." },
+            { t: "Present the demo", d: "The demo is presented to the prospective client, sometimes by the sales team and sometimes by me.", o: "A conversation grounded in something tangible." }
+        ];
+
+        const STATUS = {
+            independent: { short: "Independent recreation", long: "Independent Recreation — Fictional Brand & Product Concept" },
+            approved: { short: "Publicly approved", long: "Publicly Approved Work" },
+            private: { short: "Private experience", long: "Private Professional Experience" }
+        };
+
+
+
+        // ---------------- all projects details ----------------
+        // ---------------- all projects details ----------------
+        // ---------------- all projects details ----------------
+        // ---------------- all projects details ----------------
+        // ---------------- all projects details ----------------
+
+
+        const PROJECTS = [
+            {
+                id: "project-1",
+                title: "Project title 1",
+                status: "independent",
+                category: "Product launch page",
+                industry: "[Industry]",
+                experience: "[e.g. customer-facing web experience]",
+                image: "",                              // e.g. "images/project-1.png"
+                demo: "",                               // live URL, or "" if none
+                video: "",                              // optional walkthrough .mp4 URL
+                summary: "[One line describing the business problem.]",
+                context: "[Describe the business scenario that motivates the solution. Use a fictional brand.]",
+                problem: "[State the conceptual problem. Say that it is not an actual client requirement.]",
+                solution: "[Explain the proposed product experience and how it addresses the problem.]",
+                contribution: ["[Requirement analysis]", "[User journey mapping]", "[AI-assisted prototype implementation]"],
+                features: ["[Feature that shows product thinking]", "[Another meaningful interaction]"],
+                tools: ["[Tool or technology]"],
+                decision: "[Optional: one product decision or trade-off worth explaining.]"
+            },
+
+            {
+                id: "project-2",
+                title: "Project title 2",
+                status: "independent",
+                category: "SaaS / business management",
+                industry: "[Industry]",
+                experience: "[e.g. admin dashboard with role-based flows]",
+                image: "",
+                demo: "",
+                video: "",
+                summary: "[One line describing the business problem.]",
+                context: "[Business scenario.]",
+                problem: "[Conceptual problem.]",
+                solution: "[Proposed product experience.]",
+                contribution: ["[Workflow definition]", "[Feature planning]"],
+                features: ["[Key feature]", "[Key feature]"],
+                tools: ["[Tool or technology]"],
+                decision: ""
+            },
+
+            {
+                id: "project-3",
+                title: "Project title 3",
+                status: "independent",
+                category: "AI-powered application",
+                industry: "[Industry]",
+                experience: "[e.g. conversational assistant]",
+                image: "",
+                demo: "",
+                video: "",
+                summary: "[One line describing the business problem.]",
+                context: "[Business scenario.]",
+                problem: "[Conceptual problem.]",
+                solution: "[Proposed product experience.]",
+                contribution: ["[Product conceptualization]", "[Functional prototype]"],
+                features: ["[Key feature]", "[Key feature]"],
+                tools: ["[Tool or technology]"],
+                decision: ""
+            }
+
+            
+            /* Private example (locked card, no details shown):
+            { id:"private-1", status:"private", title:"Confidential presales prototype",
+              category:"[Category]", summary:"Details are confidential and not published." }
+            */
+        ];
+
+        /* ---------------- helpers ---------------- */
+        const $ = (s, r = document) => r.querySelector(s);
+        const el = (tag, props = {}, kids = []) => {
+            const n = document.createElement(tag);
+            for (const k in props) {
+                if (k === "text") n.textContent = props[k];
+                else if (k === "class") n.className = props[k];
+                else n.setAttribute(k, props[k]);
+            }
+            [].concat(kids).forEach(c => n.append(c));
+            return n;
+        };
+        const isLink = u => typeof u === "string" && /^https?:\/\//i.test(u.trim()) || (typeof u === "string" && /^[\w./-]+\.(html?|mp4|webm)$/i.test(u.trim()));
+        const store = {
+            get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+            set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+        };
+
+        /* ---------------- header, hero, footer ---------------- */
+        document.title = CONFIG.name + " | Product Lab";
+        $("#brand").textContent = CONFIG.name + " | Product Lab";
+        $("#role").textContent = CONFIG.role;
+        $("#bio").textContent = CONFIG.bio;
+        CONFIG.links.forEach(l => $("#links").append(el("a", { href: l.href, text: l.label, target: l.href.startsWith("http") ? "_blank" : "_self", rel: "noopener" })));
+
+        /* theme */
+        const root = document.documentElement;
+        function setTheme(t) {
+            root.setAttribute("data-theme", t);
+            const b = $("#themeBtn");
+            b.textContent = t === "dark" ? "Light" : "Dark";
+            b.setAttribute("aria-label", "Switch to " + (t === "dark" ? "light" : "dark") + " theme");
+        }
+        setTheme(store.get("pl-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+        $("#themeBtn").addEventListener("click", () => {
+            const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            setTheme(next); store.set("pl-theme", next);
+        });
+
+        /* mobile menu */
+        const nav = $("#nav"), menuBtn = $("#menuBtn");
+        menuBtn.addEventListener("click", () => {
+            const open = nav.classList.toggle("open");
+            menuBtn.setAttribute("aria-expanded", open);
+        });
+        nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
+
+        /* active section highlight */
+        const links = [...nav.querySelectorAll("a")];
+        if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver(es => es.forEach(e => {
+                if (e.isIntersecting) links.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id));
+            }), { rootMargin: "-40% 0px -55% 0px" });
+            ["process", "work", "transparency", "contact"].forEach(id => io.observe($("#" + id)));
+        }
+
+        /* ---------------- workflow stepper ---------------- */
+        let cur = 0;
+        const stepsEl = $("#steps"), detail = $("#detail");
+        function renderStep() {
+            [...stepsEl.querySelectorAll("button")].forEach((b, i) => {
+                b.setAttribute("aria-selected", i === cur);
+                b.tabIndex = i === cur ? 0 : -1;
+            });
+            const s = STEPS[cur];
+            detail.replaceChildren(
+                el("h3", { text: s.t }),
+                el("p", { text: s.d }),
+                el("p", { class: "out" }, [el("b", { text: "Output: " }), s.o]),
+                el("div", { class: "detail-nav" }, [
+                    Object.assign(el("button", { class: "icon-btn", type: "button", text: "Previous" }), { disabled: cur === 0, onclick: () => go(cur - 1) }),
+                    Object.assign(el("button", { class: "icon-btn", type: "button", text: "Next" }), { disabled: cur === STEPS.length - 1, onclick: () => go(cur + 1) })
+                ])
+            );
+        }
+        function go(i) { cur = Math.max(0, Math.min(STEPS.length - 1, i)); renderStep(); stepsEl.querySelectorAll("button")[cur].focus({ preventScroll: true }); }
+        STEPS.forEach((s, i) => {
+            const b = el("button", { type: "button", role: "tab" }, [el("span", { class: "n", text: String(i + 1) }), el("span", { class: "t", text: s.t })]);
+            b.addEventListener("click", () => { cur = i; renderStep(); });
+            b.addEventListener("keydown", e => {
+                if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+                if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+            });
+            stepsEl.append(el("li", { role: "presentation" }, b));
+        });
+        renderStep();
+
+
+        /* ---------------- projects ---------------- */
+        /* ---------------- projects ---------------- */
+        /* ---------------- projects ---------------- */
+        /* ---------------- projects ---------------- */
+
+        let filter = "all";
+        const cats = ["all", ...new Set(PROJECTS.map(p => p.category))];
+        const filtersEl = $("#filters"), grid = $("#grid");
+
+        function preview(p) {
+            const ph = el("div", { class: "ph", text: "Preview image placeholder" });
+            if (!p.image) return ph;
+            const img = el("img", { class: "shot", src: p.image, alt: "Preview of " + p.title, loading: "lazy" });
+            img.onerror = () => img.replaceWith(ph);
+            return img;
+        }
+        function renderFilters() {
+            filtersEl.replaceChildren(...cats.map(c => {
+                const b = el("button", { class: "chip", type: "button", "aria-pressed": c === filter, text: c === "all" ? "All projects" : c });
+                b.onclick = () => { filter = c; renderFilters(); renderGrid(); };
+                return b;
+            }));
+        }
+        function renderGrid() {
+            const list = PROJECTS.filter(p => filter === "all" || p.category === filter);
+            if (!list.length) { grid.replaceChildren(el("div", { class: "empty", text: "No projects in this category yet." })); return; }
+            grid.replaceChildren(...list.map(p => {
+                const locked = p.status === "private";
+                const card = el("button", { class: "card", type: "button", "aria-label": (locked ? "Locked: " : "Open case study: ") + p.title });
+                if (locked) card.disabled = true;
+                card.append(locked ? el("div", { class: "ph", text: "Confidential. Details are not published." }) : preview(p),
+                    el("div", { class: "body" }, [
+                        el("span", { class: "tag " + p.status, text: STATUS[p.status].short }),
+                        el("span", { class: "meta", text: p.category }),
+                        el("h3", { text: p.title }),
+                        el("p", { text: p.summary || "" })
+                    ]));
+                if (!locked) card.onclick = () => openProject(p.id);
+                return card;
+            }));
+        }
+
+        /* ---------------- case-study modal ---------------- */
+        const modal = $("#modal"), mBody = $("#mBody");
+        function section(title, content) {
+            if (!content || (Array.isArray(content) && !content.length)) return [];
+            const body = Array.isArray(content) ? el("ul", {}, content.map(x => el("li", { text: x }))) : el("p", { text: content });
+            return [el("h3", { text: title }), body];
+        }
+        function openProject(id, fromHash) {
+            const p = PROJECTS.find(x => x.id === id);
+            if (!p || p.status === "private") return;
+            $("#mTag").replaceChildren(el("span", { class: "tag " + p.status, text: STATUS[p.status].long }));
+            $("#mTitle").textContent = p.title;
+
+            const hasDemo = isLink(p.demo);
+            const actions = el("div", { class: "actions", style: "margin-top:20px" }, [
+                hasDemo
+                    ? el("a", { class: "btn", href: p.demo, target: "_blank", rel: "noopener", text: "Open live demo" })
+                    : el("a", { class: "btn", href: "#", "aria-disabled": "true", text: "Live demo not available" }),
+                Object.assign(el("button", { class: "btn ghost", type: "button", text: "Copy link" }), {
+                    onclick(e) {
+                        const url = location.href.split("#")[0] + "#" + p.id, b = e.target;
+                        (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
+                            () => { b.textContent = "Link copied"; }, () => { b.textContent = "Copy failed"; });
+                        setTimeout(() => b.textContent = "Copy link", 1800);
+                    }
+                })
+            ]);
+
+            const parts = [];
+            if (p.status === "independent") parts.push(el("p", { class: "note", text: "This is an independent concept with a fictional brand and product. It is not an actual client requirement and was not delivered to any real client." }));
+            parts.push(preview(p));
+            if (isLink(p.video)) parts.push(el("video", { controls: "", preload: "none", src: p.video }));
+            if (!hasDemo) parts.push(el("p", { class: "meta", style: "margin:10px 0 0", text: "No live demo for this project. The case study and preview are shown instead." }));
+            parts.push(actions);
+            parts.push(...section("Industry and experience", [p.industry, p.experience].filter(Boolean).join(". ")));
+            parts.push(...section("Business context", p.context));
+            parts.push(...section("Problem or opportunity", p.problem));
+            parts.push(...section("Proposed solution", p.solution));
+            parts.push(...section("My contribution", p.contribution));
+            parts.push(...section("Key features", p.features));
+            parts.push(...section("Product decision", p.decision));
+            if (p.tools && p.tools.length) parts.push(el("h3", { text: "Tools and technologies" }), el("ul", { class: "pills" }, p.tools.map(t => el("li", { text: t }))));
+            mBody.replaceChildren(...parts);
+            mBody.scrollTop = 0; modal.scrollTop = 0;
+            if (!modal.open) modal.showModal();
+            if (!fromHash) history.replaceState(null, "", "#" + p.id);
+        }
+        function closeModal() { if (modal.open) modal.close(); }
+        modal.addEventListener("close", () => {
+            mBody.querySelectorAll("video").forEach(v => v.pause());
+            if (PROJECTS.some(p => "#" + p.id === location.hash)) history.replaceState(null, "", location.pathname + location.search + "#work");
+        });
+        $("#mClose").onclick = closeModal;
+        modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+        window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (PROJECTS.some(p => p.id === id)) openProject(id, true); });
+
+        renderFilters(); renderGrid();
+        if (PROJECTS.some(p => "#" + p.id === location.hash)) openProject(location.hash.slice(1), true);
+    </script>
+</body>
+
+</html>
