@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Brain demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./idea-brain.css">
+<style>body{margin:0;background:#fff;font-family:Inter,system-ui,sans-serif}main{max-width:1050px;margin:0 auto;padding:56px 24px}</style>
+</head>
+<body>
+<main>
+  <!-- Drop this one element wherever the cluster should appear. Size it with --ib-max. -->
+  <div id="idea-brain" style="--ib-max: 820px" role="group" aria-label="Product ideas, flipping through a rotating set"></div>
+</main>
+<script type="module">
+  import { mountIdeaBrain } from './idea-brain.js';
+  window.brain = mountIdeaBrain(document.getElementById('idea-brain'));
+</script>
+</body>
+</html>

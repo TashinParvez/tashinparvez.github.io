@@ -1,0 +1,63 @@
+/* Idea Brain: styles. Tokens follow the site (Inter, #334155 ink, #63B3ED accent, ease-out curve). */
+.ib {
+  --ib-ink: #334155; --ib-line: #64748B; --ib-edge: #CBD5E1; --ib-paper: #F1F5F9;
+  --ib-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative; width: 100%; max-width: var(--ib-max, 760px); margin-inline: auto;
+  perspective: 1600px; font-family: Inter, system-ui, sans-serif; color: var(--ib-ink);
+}
+.ib-stage { position: relative; width: 100%; transform-origin: 50% 50%; will-change: auto; }
+.ib-ambient, .ib-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ib-lines line { stroke: var(--ib-line); stroke-width: 1.25; vector-effect: non-scaling-stroke; opacity: .75; }
+
+/* ---- tile ---- */
+.ib-tile {
+  position: absolute; z-index: 1; padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
+  perspective: 800px; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.ib-tile:hover, .ib-tile:focus-visible, .ib-tile.is-peek { z-index: 6; }
+.ib-tile.is-busy { z-index: 5; }
+.ib-tile:focus-visible { outline: 2px solid #0F172A; outline-offset: 5px; }
+.ib-lift { position: absolute; inset: 0; display: block; transform-style: preserve-3d; transition: transform .28s var(--ib-ease); }
+.ib-tile:hover .ib-lift, .ib-tile:focus-visible .ib-lift { transform: translateZ(34px) scale(1.04); }
+.ib-cube { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.ib-face {
+  position: absolute; inset: 0; display: block; overflow: hidden; background: var(--ib-paper); border: 1px solid var(--ib-edge);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.ib-face img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.ib-back { transform: rotateY(180deg); }
+.ib-cube.ax-x .ib-back { transform: rotateX(180deg); }
+.ib-cube.is-fade .ib-back { transform: none; opacity: 0; -webkit-backface-visibility: visible; backface-visibility: visible; }
+
+/* drafting registration marks: stay put while the card tumbles, so the frame always reads */
+.ib-tick { position: absolute; width: 11px; height: 11px; color: var(--ib-line); pointer-events: none;
+  background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat, linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; }
+.ib-tl { left: -6px; top: -6px; } .ib-tr { right: -6px; top: -6px; } .ib-bl { left: -6px; bottom: -6px; } .ib-br { right: -6px; bottom: -6px; }
+
+/* depth cues */
+.ib-shadow { position: absolute; inset: 0; opacity: 0; pointer-events: none; box-shadow: 0 22px 44px rgba(15, 23, 42, .32), 0 6px 14px rgba(15, 23, 42, .16); }
+.ib-sheen { position: absolute; inset: 0; overflow: hidden; opacity: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .55) 48%, rgba(255, 255, 255, .0) 62%); mix-blend-mode: soft-light; }
+
+/* insight label (hover, keyboard focus, or after a tap) */
+.ib-label {
+  position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); display: flex; flex-direction: column; gap: 1px;
+  padding: 6px 9px; border-radius: 10px; background: rgba(15, 23, 42, .86); border: 1px solid rgba(255, 255, 255, .06);
+  color: #F1F5F9; font-size: 12px; line-height: 1.25; font-weight: 600; text-align: left; pointer-events: none;
+  opacity: 0; transform: translateY(4px); transition: opacity .22s var(--ib-ease), transform .22s var(--ib-ease);
+}
+.ib-label b { color: #93C5FD; font-weight: 500; font-size: 10.5px; }
+.ib-tile:hover .ib-label, .ib-tile:focus-visible .ib-label, .ib-tile.is-peek .ib-label { opacity: 1; transform: none; }
+
+/* pause control (WCAG 2.2.2) */
+.ib-toggle { display: block; margin: 10px 0 0 auto; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--ib-edge); background: #fff;
+  color: #334155; font: 500 12px/1 Inter, system-ui, sans-serif; cursor: pointer; transition: border-color .22s var(--ib-ease); }
+.ib-toggle:hover { border-color: #334155; }
+.ib-toggle:focus-visible { outline: 2px solid #0F172A; outline-offset: 3px; }
+
+/* quality tiers */
+.ib[data-quality='low'] .ib-ambient, .ib[data-quality='low'] .ib-shadow, .ib[data-quality='low'] .ib-sheen { display: none; }
+.ib[data-quality='medium'] .ib-ambient, .ib[data-quality='medium'] .ib-sheen { display: none; }
+
+@media (max-width: 640px) { .ib-label { display: none; } .ib-tick { width: 8px; height: 8px; } }
+@media (prefers-reduced-motion: reduce) { .ib-lift, .ib-label { transition: none; } .ib-tile:hover .ib-lift { transform: none; } }

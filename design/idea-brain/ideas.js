@@ -1,0 +1,31 @@
+// Content manifest. Edit this file to change what each tile shows.
+// Each tile: a `cover` (an image from /assets/tiles, or any URL) followed by generated faces.
+// Generated faces: motif = wireframe|line|bars|iso|flow|funnel|kanban|ab|journey|device|radar|heat
+// To use real work, replace a face with { src:'/path/to/image.webp', title, category, caption, alt }.
+const TILES_URL = new URL('./assets/tiles/', import.meta.url);
+
+const cover = (id, title, category, caption) => ({ src: new URL(id + '.webp', TILES_URL).href, motif: 'device', title, category, caption, alt: `${title}: ${caption}` });
+const g = (motif, title, category, caption, seed = 1) => ({ motif, seed, title, category, caption, alt: `${title} (${category}): ${caption}` });
+
+export const IDEAS = {
+  phone:    [cover('phone', 'Onboarding flow', 'UX flow', 'Three screens to first value'), g('funnel', 'Activation funnel', 'Growth', 'Where new users drop off', 2), g('journey', 'Day-one journey', 'Discovery', 'Emotional highs and lows', 3), g('ab', 'Welcome screen test', 'Experiment', 'Variant B lifted completion', 4)],
+  printer:  [cover('printer', 'Desktop 3D printer', 'Hardware', 'Enclosure and print-head concept'), g('flow', 'Print pipeline', 'System', 'Slice, queue, print, notify', 5), g('radar', 'Feature trade-offs', 'Strategy', 'Speed against cost against quality', 6)],
+  turbine:  [cover('turbine', 'Portable wind kit', 'Concept', 'Foldable turbine in a pocket case'), g('iso', 'Pilot site map', 'Research', 'Where the first units go', 7), g('line', 'Output curve', 'Metrics', 'Power across wind speeds', 8)],
+  car:      [cover('car', 'City EV concept', 'Mobility', 'Compact electric hatchback'), g('journey', 'Commute journey', 'Discovery', 'Door to door in 30 minutes', 9), g('bars', 'Charging demand', 'Metrics', 'Peak hours by weekday', 10), g('kanban', 'Launch roadmap', 'Planning', 'Now, next, later', 11)],
+  gadget:   [cover('gadget', 'Pocket scanner', 'Hardware', 'One-button capture device'), g('device', 'Form factor study', 'Hardware', 'Thickness against battery', 12), g('heat', 'Retention cohorts', 'Metrics', 'Weekly return by signup week', 14)],
+  synth:    [cover('synth', 'Compact synth', 'Product idea', 'Learn-by-playing keyboard'), g('wireframe', 'Companion app', 'UX flow', 'Lessons synced to hardware', 15), g('funnel', 'Lesson completion', 'Growth', 'From first note to first song', 16)],
+  ring:     [cover('ring', 'Smart ring', 'Hardware', 'Sleep and recovery tracking'), g('line', 'Sleep score trend', 'Metrics', 'Seven-night rolling average', 17), g('flow', 'Sync architecture', 'System', 'Ring to phone to cloud', 18), g('radar', 'Competitor scan', 'Strategy', 'Where we win', 20)],
+  city:     [cover('city', 'City planner', 'Data product', 'Isometric zoning explorer'), g('heat', 'Foot-traffic heatmap', 'Metrics', 'Busiest blocks by hour', 22), g('iso', 'Zoning scenario', 'Concept', 'Mixed-use block, option B', 24), g('line', 'Occupancy forecast', 'Metrics', 'Twelve-month outlook', 26)],
+  watch:    [cover('watch', 'Heritage smartwatch', 'Hardware', 'Mechanical look, smart core'), g('bars', 'Wear-time by hour', 'Metrics', 'Mornings dominate', 27), g('ab', 'Strap pricing test', 'Experiment', 'Bundle beat add-on', 28)],
+  vr:       [cover('vr', 'Spatial headset', 'Hardware', 'Lightweight mixed reality'), g('journey', 'First-session journey', 'Discovery', 'Setup is the cliff', 29), g('kanban', 'Prototype backlog', 'Planning', 'Comfort first, content next', 30), g('radar', 'Comfort scorecard', 'Research', 'Weight, heat, fit', 32)],
+  purifier: [cover('purifier', 'Air purifier', 'Hardware', 'Quiet unit with a status light'), g('line', 'Air quality over a week', 'Metrics', 'Spikes at cooking time', 33), g('device', 'Filter module', 'Hardware', 'Tool-free swap', 34)],
+  camera:   [cover('camera', 'Retro camera', 'Product idea', 'Film feel, digital sensor'), g('wireframe', 'Viewfinder UI', 'UX flow', 'Three controls, no menus', 35), g('bars', 'Preset usage', 'Metrics', 'Which looks people keep', 36), g('funnel', 'Preorder funnel', 'Growth', 'Waitlist to deposit', 38)],
+  tablet:   [cover('tablet', 'Sketch tablet', 'Product idea', 'Pen-first ideation canvas'), g('kanban', 'Discovery board', 'Planning', 'Problems, bets, tests', 39), g('journey', 'Sketch to spec', 'Discovery', 'From scribble to ticket', 40)],
+  blocks:   [cover('blocks', 'Modular housing', 'Concept', 'Stackable living units'), g('iso', 'Site layout', 'Concept', 'Four-unit cluster', 41), g('flow', 'Permit workflow', 'System', 'Submit, review, approve', 42), g('heat', 'Demand by district', 'Metrics', 'Weekly enquiries', 44)],
+  dash:     [cover('dash', 'Analytics dashboard', 'Metrics', 'Daily signal in one view'), g('line', 'Weekly active users', 'Metrics', 'Steady climb after launch', 46), g('heat', 'Cohort retention', 'Metrics', 'Week-one drop is the lever', 48), g('radar', 'Health score', 'Metrics', 'Six inputs, one number', 50)],
+  pack:     [cover('pack', 'Packaging system', 'Brand', 'Retail and shipping boxes'), g('iso', 'Pallet plan', 'Operations', 'Fewer trucks per order', 51), g('ab', 'Unboxing test', 'Experiment', 'Reveal order mattered', 52)],
+  drone:    [cover('drone', 'Inspection drone', 'Hardware', 'Roof and facade surveys'), g('flow', 'Flight data flow', 'System', 'Capture, process, report', 53), g('bars', 'Inspection time saved', 'Metrics', 'Hours per site', 54), g('journey', 'Operator journey', 'Discovery', 'Pre-flight is the pain', 56)],
+  touch:    [cover('touch', 'Gesture interface', 'UX flow', 'Two-hand touch controls'), g('wireframe', 'Gesture map', 'UX flow', 'Pinch, rotate, flick', 57), g('line', 'Error rate by task', 'Metrics', 'Falls with practice', 58)],
+  probe:    [cover('probe', 'Health probe', 'Hardware', 'Single-sample reader'), g('device', 'Sensor stack', 'Hardware', 'Reader and cartridge', 59), g('funnel', 'Test-to-result funnel', 'Growth', 'Time to answer', 60), g('line', 'Accuracy curve', 'Metrics', 'Against lab baseline', 62)],
+  cube:     [cover('cube', 'Folded form study', 'Concept', 'One part, many shapes'), g('iso', 'Assembly study', 'Concept', 'Tool-less joins', 63), g('radar', 'Material options', 'Research', 'Weight against cost', 64)],
+};
